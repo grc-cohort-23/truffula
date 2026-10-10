@@ -19,6 +19,12 @@ Question: What happens if an argument is invalid or the directory doesn't exist?
 Question: How does ColorPrinter use these color codes when printing the directory tree?
 
 ## ColorPrinter.java / ColorPrinterTest.java
+-ColorPrinter uses ConsoleColor to print text in different colors.
+-currentColor stores the selected color, and printStream stores where the output will go, such as the console.
+-setCurrentColor() changes the color, getCurrentColor() returns it, print() prints without a new line, and println() adds a new line.
+-ColorPrinterTest checks that printing in red produces the correct color code, message, newline, and reset code.
+
+Question: How will the print() method use the color codes and reset code?
 
 ## TruffulaOptions.java / TruffulaOptionsTest.java
 
