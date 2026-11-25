@@ -1,5 +1,7 @@
+import java.io.File;
 import java.io.PrintStream;
 import java.util.List;
+import java.util.Arrays;
 
 /**
  * TruffulaPrinter is responsible for printing a directory tree structure
@@ -111,8 +113,41 @@ public class TruffulaPrinter {
     // - For Wave 6: Use AlphabeticalFileSorter
     // DO NOT USE SYSTEM.OUT.PRINTLN
     // USE out.println instead (will use your ColorPrinter)
+  
+    printTree(options.getRoot(), 0, 0);
+  }
 
-    out.println("printTree was called!");
-    out.println("My options are: " + options);
+  public void printTree(File node, int depth, int color) {
+    if (node == null || (node.isHidden() && !options.isShowHidden())) return;
+
+  
+    String output = "   ".repeat(depth) + node.getName();
+
+    if (node.isDirectory()) {
+      output += "/";
+    }
+
+    out.setCurrentColor(colorSequence.get(color));
+
+    out.println(output);
+  
+    if (options.isUseColor()) {
+      color++;
+      if (color > colorSequence.size() - 1) {
+        color = 0;
+      }
+    }
+
+    if (node.isDirectory() && node.listFiles().length > 0) {
+      
+      File[] sorted = AlphabeticalFileSorter.sort(node.listFiles());
+
+      for (int i = 0; i < sorted.length; i++) {
+        printTree(sorted[i], depth + 1, color);
+      }
+    }
+
+    return;
+
   }
 }

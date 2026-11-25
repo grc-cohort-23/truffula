@@ -60,8 +60,111 @@ public class TruffulaPrinterTest {
         return hidden;
     }
 
+    
+
+    @Test 
+    public void testPrintTree_FormattingOnly_NoOrderNoColor_OneFile(@TempDir File tempDir) throws IOException {
+        // myFolder/
+
+        // Create "myFolder"
+        File myFolder = new File(tempDir, "myFolder");
+        assertTrue(myFolder.mkdir(), "myFolder should be created");
+
+
+         // Set up TruffulaOptions 
+        TruffulaOptions options = new TruffulaOptions(myFolder, false, false);
+
+        // Capture output using a custom PrintStream
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        PrintStream printStream = new PrintStream(baos);
+
+        // Instantiate TruffulaPrinter with custom PrintStream
+        TruffulaPrinter printer = new TruffulaPrinter(options, printStream);
+
+        // Call printTree (output goes to printStream)
+        printer.printTree();
+
+        // Retrieve printed output
+        String output = baos.toString();
+        String nl = System.lineSeparator();
+
+        StringBuilder expected = new StringBuilder();
+        expected.append(ConsoleColor.WHITE).append("myFolder/").append(nl).append(ConsoleColor.RESET);
+
+        // Assert that the output matches the expected output exactly
+        assertEquals(expected.toString(), output);
+    }
+
+    @Test 
+    public void testPrintTree_FormattingOnly_OrderedNoColor(@TempDir File tempDir) throws IOException {
+
+        // Create "myFolder"
+        File myFolder = new File(tempDir, "myFolder");
+        assertTrue(myFolder.mkdir(), "myFolder should be created");
+
+        // Create visible files in myFolder
+        File apple = new File(myFolder, "Apple.txt");
+        File banana = new File(myFolder, "banana.txt");
+        File zebra = new File(myFolder, "zebra.txt");
+        apple.createNewFile();
+        banana.createNewFile();
+        zebra.createNewFile();
+
+        // Create subdirectory "Documents" in myFolder
+        File documents = new File(myFolder, "Documents");
+        assertTrue(documents.mkdir(), "Documents directory should be created");
+
+        // Create files in Documents
+        File readme = new File(documents, "README.md");
+        File notes = new File(documents, "notes.txt");
+        readme.createNewFile();
+        notes.createNewFile();
+
+        // Create subdirectory "images" in Documents
+        File images = new File(documents, "images");
+        assertTrue(images.mkdir(), "images directory should be created");
+
+        // Create files in images
+        File cat = new File(images, "cat.png");
+        File dog = new File(images, "Dog.png");
+        cat.createNewFile();
+        dog.createNewFile();
+
+         // Set up TruffulaOptions 
+        TruffulaOptions options = new TruffulaOptions(myFolder, false, false);
+
+        // Capture output using a custom PrintStream
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        PrintStream printStream = new PrintStream(baos);
+
+        // Instantiate TruffulaPrinter with custom PrintStream
+        TruffulaPrinter printer = new TruffulaPrinter(options, printStream);
+
+        // Call printTree (output goes to printStream)
+        printer.printTree();
+
+        // Retrieve printed output
+        String output = baos.toString();
+        String nl = System.lineSeparator();
+
+        StringBuilder expected = new StringBuilder();
+        expected.append(ConsoleColor.WHITE).append("myFolder/").append(nl).append(ConsoleColor.RESET);
+        expected.append(ConsoleColor.WHITE).append("   Apple.txt").append(nl).append(ConsoleColor.RESET);
+        expected.append(ConsoleColor.WHITE).append("   banana.txt").append(nl).append(ConsoleColor.RESET);
+        expected.append(ConsoleColor.WHITE).append("   Documents/").append(nl).append(ConsoleColor.RESET);
+        expected.append(ConsoleColor.WHITE).append("      images/").append(nl).append(ConsoleColor.RESET);
+        expected.append(ConsoleColor.WHITE).append("         cat.png").append(nl).append(ConsoleColor.RESET);
+        expected.append(ConsoleColor.WHITE).append("         Dog.png").append(nl).append(ConsoleColor.RESET);
+        expected.append(ConsoleColor.WHITE).append("      notes.txt").append(nl).append(ConsoleColor.RESET);
+        expected.append(ConsoleColor.WHITE).append("      README.md").append(nl).append(ConsoleColor.RESET);
+        expected.append(ConsoleColor.WHITE).append("   zebra.txt").append(nl).append(ConsoleColor.RESET);
+
+        // Assert that the output matches the expected output exactly
+        assertEquals(expected.toString(), output);
+    }
+
     @Test
-    public void testPrintTree_ExactOutput_WithCustomPrintStream(@TempDir File tempDir) throws IOException {
+    public void testPrintTree_ExactOutput_WithCustomPrintStream_ShowHidden(@TempDir File tempDir) throws IOException {
         // Build the example directory structure:
         // myFolder/
         //    .hidden.txt
@@ -112,7 +215,7 @@ public class TruffulaPrinterTest {
         dog.createNewFile();
 
         // Set up TruffulaOptions with showHidden = false and useColor = true
-        TruffulaOptions options = new TruffulaOptions(myFolder, false, true);
+        TruffulaOptions options = new TruffulaOptions(myFolder, true, true);
 
         // Capture output using a custom PrintStream
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
@@ -136,6 +239,7 @@ public class TruffulaPrinterTest {
 
         StringBuilder expected = new StringBuilder();
         expected.append(white).append("myFolder/").append(nl).append(reset);
+        expected.append(purple).append("   .hidden.txt").append(nl).append(reset);
         expected.append(purple).append("   Apple.txt").append(nl).append(reset);
         expected.append(purple).append("   banana.txt").append(nl).append(reset);
         expected.append(purple).append("   Documents/").append(nl).append(reset);
@@ -149,4 +253,99 @@ public class TruffulaPrinterTest {
         // Assert that the output matches the expected output exactly
         assertEquals(expected.toString(), output);
     }
+
+    @Test
+    public void testPrintTree_ColorsCycling(@TempDir File tempDir) throws IOException {
+
+        File myFolder = new File(tempDir, "white");
+        assertTrue(myFolder.mkdir());
+
+        File levelOne = new File(myFolder, "purple");
+        assertTrue(levelOne.mkdir());
+
+        File levelTwo = new File(levelOne, "yellow");
+        assertTrue(levelTwo.mkdir());
+
+        File levelThree = new File(levelTwo, "white");
+        assertTrue(levelThree.mkdir());
+
+        TruffulaOptions options = new TruffulaOptions(myFolder, false, true);
+
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        PrintStream printStream = new PrintStream(baos);
+
+        TruffulaPrinter printer = new TruffulaPrinter(options, printStream);
+        printer.printTree();
+
+        String output = baos.toString();
+        String nl = System.lineSeparator();
+
+        StringBuilder expected = new StringBuilder();
+        expected.append(ConsoleColor.WHITE).append("white/").append(nl).append(ConsoleColor.RESET);
+        expected.append(ConsoleColor.PURPLE).append("   purple/").append(nl).append(ConsoleColor.RESET);
+        expected.append(ConsoleColor.YELLOW).append("      yellow/").append(nl).append(ConsoleColor.RESET);
+        expected.append(ConsoleColor.WHITE).append("         white/").append(nl).append(ConsoleColor.RESET);
+
+        assertEquals(expected.toString(), output);
+    }
+
+
+    @Test 
+    public void testPrintTree_HiddenFileExcluded(@TempDir File tempDir) throws IOException {
+        
+        File myFolder = new File(tempDir, "myFolder");
+        assertTrue(myFolder.mkdir());
+
+        createHiddenFile(myFolder, ".hidden.txt");
+        File visible = new File(myFolder, "visible.txt");
+        visible.createNewFile();
+
+        // Set up TruffulaOptions with showHidden = false and useColor = false
+        TruffulaOptions options = new TruffulaOptions(myFolder, false, false);
+
+        // Capture output using a custom PrintStream
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        PrintStream printStream = new PrintStream(baos);
+
+        TruffulaPrinter printer = new TruffulaPrinter(options, printStream);
+        printer.printTree();
+
+        String output = baos.toString();
+        String nl = System.lineSeparator();
+
+        StringBuilder expected = new StringBuilder();
+        expected.append(ConsoleColor.WHITE).append("myFolder/").append(nl).append(ConsoleColor.RESET);
+        expected.append(ConsoleColor.WHITE).append("   visible.txt").append(nl).append(ConsoleColor.RESET);
+
+        assertEquals(expected.toString(), output);
+    }
+
+    @Test
+    public void testPrintTree_HiddenFileShown(@TempDir File tempDir) throws IOException {
+
+        File myFolder = new File(tempDir, "myFolder");
+        assertTrue(myFolder.mkdir());
+
+        createHiddenFile(myFolder, ".secret.txt");
+        
+        // Set up TruffulaOptions with showHidden = true and useColor = false
+        TruffulaOptions options = new TruffulaOptions(myFolder, true, false);
+
+        // Capture output using a custom PrintStream
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        PrintStream printStream = new PrintStream(baos);
+
+        TruffulaPrinter printer = new TruffulaPrinter(options, printStream);
+        printer.printTree();
+
+        String output = baos.toString();
+        String nl = System.lineSeparator();
+
+        StringBuilder expected = new StringBuilder();
+        expected.append(ConsoleColor.WHITE).append("myFolder/").append(nl).append(ConsoleColor.RESET);
+        expected.append(ConsoleColor.WHITE).append("   .secret.txt").append(nl).append(ConsoleColor.RESET);
+
+        assertEquals(expected.toString(), output);
+    }
+
 }
