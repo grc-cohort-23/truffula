@@ -1,4 +1,6 @@
+import java.io.File;
 import java.io.PrintStream;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -103,16 +105,46 @@ public class TruffulaPrinter {
    *    zebra.txt
    */
   public void printTree() {
-    // TODO: Implement this!
-    // REQUIRED: ONLY use java.io, DO NOT use java.nio
-    
-    // Hints:
-    // - Add a recursive helper method
-    // - For Wave 6: Use AlphabeticalFileSorter
-    // DO NOT USE SYSTEM.OUT.PRINTLN
-    // USE out.println instead (will use your ColorPrinter)
+    printTree(options.getRoot(), 0);
+  }
 
-    out.println("printTree was called!");
-    out.println("My options are: " + options);
+  /**
+   * Recursively prints a file or directory and, for directories, all of its contents.
+   *
+   * @param file  the file or directory to print
+   * @param depth how many levels below the root this file is (root is 0)
+   */
+  private void printTree(File file, int depth) {
+    // Pick the color for this level, cycling through the sequence (white if color is off)
+    if (options.isUseColor()) {
+      out.setCurrentColor(colorSequence.get(depth % colorSequence.size()));
+    } else {
+      out.setCurrentColor(ConsoleColor.WHITE);
+    }
+
+    String indent = "   ".repeat(depth);
+    String name = file.isDirectory() ? file.getName() + "/" : file.getName();
+    out.println(indent + name);
+
+    if (!file.isDirectory()) {
+      return;
+    }
+
+    File[] children = file.listFiles();
+    if (children == null) {
+      return; // directory could not be read
+    }
+
+    // Sort exactly first so that ties (Cat.png vs cat.png) stay in that order,
+    // then sort case-insensitively. Java's sort is stable, so ties keep their order.
+    Arrays.sort(children);
+    AlphabeticalFileSorter.sort(children);
+
+    for (File child : children) {
+      if (!options.isShowHidden() && child.isHidden()) {
+        continue;
+      }
+      printTree(child, depth + 1);
+    }
   }
 }

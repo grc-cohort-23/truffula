@@ -86,7 +86,15 @@ public class ColorPrinter {
    * @param reset   if true, resets the color after printing; if false, keeps the current color
    */
   public void print(String message, boolean reset) {
-    // TODO: Implement this!
+    // Start with the current color's ANSI code, then the message itself
+    String output = currentColor.getCode() + message;
+
+    // Only add the RESET code if requested, so the color can stay active otherwise
+    if (reset) {
+      output += ConsoleColor.RESET.getCode();
+    }
+
+    printStream.print(output);
   }
 
   /**
