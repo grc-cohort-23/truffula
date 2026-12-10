@@ -27,6 +27,11 @@ Question: How does ColorPrinter use these color codes when printing the director
 Question: How will the print() method use the color codes and reset code?
 
 ## TruffulaOptions.java / TruffulaOptionsTest.java
+-TruffulaOptions stores the settings for the directory tree, including the root directory, whether to show hidden files, and whether to use color.
+-File represents a file or directory, and boolean stores either true or false.
+-The getters return the selected settings. The other constructor accepts the settings directly.
+-TruffulaOptionsTest checks that a valid directory and the flags are handled correctly.
+Question: How will the constructor recognize flags and validate the directory path?
 
 ## TruffulaPrinter.java / TruffulaPrinterTest.java
 
