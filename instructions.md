@@ -1,11 +1,11 @@
 ## Pre-note:
 
-The provided tests are VERY MINIMAL. You are expected to be adding thorough tests at every wave. You may even consider making the tests before you start implementation. You will be docked significant points if you do not test throughly.
+The provided tests are VERY MINIMAL. You are expected to be adding thorough tests at every wave. You may even consider making the tests before you start implementation. You will be docked significant points if you do not test thoroughly.
 
 You must NOT use the `java.nio` package for any wave! You can only use `java.io`.
 
 ## Wave 0: Understand
-In this wave you will be working to undertsand the files that are provided for you. Open `notes.md` to see a list of the files in the order I recommend you look at them. For each file, write notes in `notes.md` summarizing your understanding and putting down any questions you want to better understand later. This will take a long time, but it is worth it! Do not skimp on this part, you will regret it! A very large part of this project is understanding the OOP structure.
+In this wave you will be working to understand the files that are provided for you. Open `notes.md` to see a list of the files in the order I recommend you look at them. For each file, write notes in `notes.md` summarizing your understanding and putting down any questions you want to better understand later. This will take a long time, but it is worth it! Do not skimp on this part, you will regret it! A very large part of this project is understanding the OOP structure.
 
 Make frequent commits to your `notes.md` as you learn.
 
@@ -27,7 +27,7 @@ This will later be responsible for actually parsing the commands the user will r
 truffula -nc -h /path/to/example/dir
 ```
 
-Then your TruffulaOptions will recieve a String array that looks like:
+Then your TruffulaOptions will receive a String array that looks like:
 ```
 ["-nc", "-h", "/path/to/example/dir"]
 ```
@@ -58,15 +58,15 @@ And display the options beneath it.
 
 You will need to do a number of things to make it work.
 1. Create a new TruffulaOptions by passing it `args`
-2. Create a new TruffulaPrinter usting the TruffulaOptions.
+2. Create a new TruffulaPrinter using the TruffulaOptions.
 3. Call `printTree` on the TruffulaPrinter
 
 You do not need to handle invalid command line arguments at this point (that is an extra credit wave).
 
 ## Wave 4: Initial TruffulaPrinter
-In this wave you will make it so the TruffulaPrint can print a directory tree with `printTree()`. For this wave do not worry about colors or alphabetization. The given test will NOT yet pass because of the lack of color or alphabetical order, I STRONGLY recommend making a simpler test that does not require these to be implemented first. Look at the exisiting test to understand how to make a test.
+In this wave you will make it so the TruffulaPrint can print a directory tree with `printTree()`. For this wave do not worry about colors or alphabetization. The given test will NOT yet pass because of the lack of color or alphabetical order, I STRONGLY recommend making a simpler test that does not require these to be implemented first. Look at the existing test to understand how to make a test.
 
-Look closely at the Javdoc to understand how the output should be structured.
+Look closely at the Javadoc to understand how the output should be structured.
 
 Hints:
 - You will find the following java.io.File methods helpful: `.getName()` `.isDirectory()` and `listFiles()`
@@ -197,7 +197,7 @@ These steps are for Mac computers. Please skip to the Windows section if on Wind
    ```
    vim ~/.bashrc
    ```
-1. Press `i` to enter insert mode. If there are already contents in the file, use the arrow keys to move to the bottom of the file and hit enter to add a new line. We will be adding new lines at the end. DO NOT MODIFY THE EXISITING LINES IN THE FILE. If it's currently empty, that's OK too!
+1. Press `i` to enter insert mode. If there are already contents in the file, use the arrow keys to move to the bottom of the file and hit enter to add a new line. We will be adding new lines at the end. DO NOT MODIFY THE EXISTING LINES IN THE FILE. If it's currently empty, that's OK too!
 1. Add the following line at the bottom of the file:
    ```
    export PATH="$HOME/bin:$PATH"
